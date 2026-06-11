@@ -1,34 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileBottomBar from "@/components/MobileBottomBar";
-
-export const metadata: Metadata = {
-  title: {
-    default: "Sàn Gỗ Open | Sàn gỗ, sàn nhựa và thi công trọn gói",
-    template: "%s | Sàn Gỗ Open"
-  },
-  description: "Sàn Gỗ Open cung cấp và thi công sàn gỗ công nghiệp, sàn nhựa SPC, sàn xương cá, sàn nhập khẩu và phụ kiện hoàn thiện.",
-  metadataBase: new URL("https://sangoopen.vn"),
-  openGraph: {
-    title: "Sàn Gỗ Open",
-    description: "Sàn gỗ & sàn nhựa chính hãng cho nhà ở, showroom và công trình.",
-    url: "https://sangoopen.vn",
-    siteName: "Sàn Gỗ Open",
-    type: "website"
-  }
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="vi">
-      <body>
-        <Header />
-        {children}
-        <Footer />
-        <MobileBottomBar />
-      </body>
-    </html>
-  );
-}
+import Link from "next/link";
+export const metadata: Metadata = { title: "Sàn Gỗ Open", description: "Sàn gỗ, sàn nhựa và thi công trọn gói" };
+const nav=[['/','Trang chủ'],['/ve-chung-toi','Về chúng tôi'],['/san-pham','Sản phẩm'],['/thi-cong-san-go','Thi công'],['/du-an','Dự án'],['/bao-gia','Báo giá'],['/cam-nang','Cẩm nang'],['/lien-he','Liên hệ']];
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="vi"><body><header className="header"><div className="container nav"><Link className="logo" href="/"><b>Sàn Gỗ <em>Open</em></b><small>Premium Flooring</small></Link><nav>{nav.map(([h,l])=><Link key={h} href={h}>{l}</Link>)}</nav><Link className="btn gold" href="/bao-gia">Nhận báo giá m²</Link></div></header><main>{children}</main><footer className="footer"><div className="container foot"><div><h3>Sàn Gỗ Open</h3><p>Cung cấp và thi công sàn gỗ công nghiệp, sàn nhựa SPC, sàn xương cá, sàn nhập khẩu và phụ kiện hoàn thiện.</p></div><div><h3>Điều hướng</h3>{nav.map(([h,l])=><Link key={h} href={h}>{l}</Link>)}</div><div><h3>Chính sách</h3><Link href="/chinh-sach-bao-hanh">Bảo hành</Link><Link href="/hop-tac-dai-ly-nha-thau">Hợp tác đại lý</Link><Link href="/chinh-sach-bao-mat">Bảo mật</Link><Link href="/dieu-khoan-dich-vu">Điều khoản</Link></div></div></footer></body></html>}

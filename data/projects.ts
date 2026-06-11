@@ -1,51 +1,6 @@
-export type Project = {
-  slug: string;
-  title: string;
-  area: string;
-  location: string;
-  type: string;
-  floor: string;
-  duration: string;
-  scope: string;
-  challenge: string;
-  solution: string;
-};
-
-export const projects: Project[] = [
-  {
-    slug: "can-ho-cao-cap-ha-noi",
-    title: "Căn hộ cao cấp tại Hà Nội",
-    area: "82m²",
-    location: "Hà Nội",
-    type: "Căn hộ",
-    floor: "Sàn gỗ 12mm tông nâu ấm",
-    duration: "2 ngày",
-    scope: "Cung cấp vật tư, phụ kiện và thi công hoàn thiện",
-    challenge: "Khách hàng cần tông sàn ấm, dễ phối nội thất và hạn chế phát sinh trong quá trình thi công.",
-    solution: "Tư vấn dòng sàn 12mm, kiểm tra mặt bằng, bóc tách phụ kiện và thi công theo quy trình nghiệm thu rõ ràng."
-  },
-  {
-    slug: "showroom-bac-giang",
-    title: "Showroom nội thất Bắc Giang",
-    area: "150m²",
-    location: "Bắc Giang",
-    type: "Showroom",
-    floor: "Sàn nhựa SPC",
-    duration: "3 ngày",
-    scope: "Tư vấn vật liệu, cung cấp sàn và thi công",
-    challenge: "Không gian cần thi công nhanh, bề mặt dễ vệ sinh và phù hợp lưu lượng đi lại cao.",
-    solution: "Đề xuất sàn SPC, bố trí thi công theo khu vực để giảm ảnh hưởng vận hành showroom."
-  },
-  {
-    slug: "nha-pho-quang-ninh",
-    title: "Nhà phố tại Quảng Ninh",
-    area: "96m²",
-    location: "Quảng Ninh",
-    type: "Nhà phố",
-    floor: "Sàn gỗ xương cá",
-    duration: "4 ngày",
-    scope: "Thi công phòng khách và phòng ngủ",
-    challenge: "Gia chủ muốn tạo điểm nhấn cao cấp ở phòng khách nhưng vẫn cân đối ngân sách.",
-    solution: "Kết hợp sàn xương cá tại khu vực chính và dòng sàn đồng tông cho phòng ngủ."
-  }
+export type Project={slug:string;title:string;area:string;type:string;size:string;flooring:string;duration:string;image:string;summary:string};
+export const projects:Project[]=[
+{slug:"can-ho-duplex-sunshine-riverside",title:"Căn Hộ Duplex Sunshine Riverside Phú Thượng",area:"Tây Hồ, Hà Nội",type:"Biệt thự & chung cư cao cấp",size:"145 m²",flooring:"Sàn gỗ xương cá Monas Heritage 12mm",duration:"3 ngày",image:"https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",summary:"Không gian duplex cần cảm giác sang, ấm và có chiều sâu. Giải pháp xương cá giúp tăng giá trị thẩm mỹ cho phòng khách lớn."},
+{slug:"showroom-my-pham-cao-cap-quang-ninh",title:"Showroom Mỹ Phẩm Cao Cấp Quảng Ninh",area:"Hạ Long, Quảng Ninh",type:"Showroom & thương mại",size:"92 m²",flooring:"Sàn nhựa SPC Otis Stone",duration:"1.5 ngày",image:"https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",summary:"Không gian bán lẻ cần thi công nhanh, ít bụi và dễ vệ sinh hằng ngày. SPC là lựa chọn tối ưu cho tiến độ."},
+{slug:"nha-pho-gia-dinh-bac-giang",title:"Nhà Phố Gia Đình Bắc Giang",area:"Bắc Giang",type:"Nhà phố",size:"78 m²",flooring:"Sàn gỗ Monas Premium Light Oak",duration:"2 ngày",image:"https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",summary:"Gia chủ cần màu sáng, sạch, dễ phối nội thất và chi phí rõ ràng từ vật tư đến len nẹp."}
 ];

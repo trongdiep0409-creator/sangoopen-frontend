@@ -1,0 +1,7 @@
+export type Post={slug:string;title:string;category:string;excerpt:string;updated:string;readTime:string;image:string};
+export const posts:Post[]=[
+{slug:"nen-chon-san-go-hay-san-nhua",title:"Nên chọn sàn gỗ hay sàn nhựa?",category:"Tư vấn chọn sàn",excerpt:"So sánh cảm giác sử dụng, khả năng chịu ẩm, thẩm mỹ, chi phí và không gian phù hợp.",updated:"11/06/2026",readTime:"7 phút đọc",image:"https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1200&q=80"},
+{slug:"san-8mm-va-12mm-khac-nhau-the-nao",title:"Sàn 8mm và 12mm khác nhau thế nào?",category:"Kỹ thuật sàn gỗ",excerpt:"Hiểu đúng sự khác nhau về cảm giác chân, độ ổn định, không gian phù hợp và chi phí.",updated:"11/06/2026",readTime:"6 phút đọc",image:"https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=1200&q=80"},
+{slug:"vi-sao-san-go-bi-phong-rop",title:"Vì sao sàn gỗ bị phồng rộp?",category:"Thi công và bảo hành",excerpt:"Các nguyên nhân thường gặp: nền ẩm, khe giãn nở, nước ngấm, phụ kiện sai và thi công thiếu kiểm tra.",updated:"11/06/2026",readTime:"6 phút đọc",image:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=80"},
+{slug:"thi-cong-san-go-bao-nhieu-tien-m2",title:"Thi công sàn gỗ bao nhiêu tiền/m²?",category:"Báo giá",excerpt:"Cách tính chi phí theo vật tư, lớp lót, phụ kiện, nhân công, diện tích và điều kiện mặt bằng.",updated:"11/06/2026",readTime:"8 phút đọc",image:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"}
+];

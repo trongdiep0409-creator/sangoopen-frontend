@@ -12,7 +12,7 @@ export default function CTASection({ title, desc }: { title: string; desc?: stri
             <div className="trust-item">Báo giá rõ vật tư, phụ kiện và nhân công</div>
             <div className="trust-item">Tư vấn theo mặt bằng thực tế</div>
             <div className="trust-item">Hỗ trợ Hà Nội, Bắc Giang, Quảng Ninh, Hải Dương</div>
-            <div className="trust-item">Gọi/Zalo nhanh: 0978.191.789</div>
+            <div className="trust-item">Tư vấn/Zalo nhanh: </div>
           </div>
         </div>
         <QuoteForm />

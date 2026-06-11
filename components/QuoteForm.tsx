@@ -12,24 +12,28 @@ export default function QuoteForm({ title = "Nhận báo giá theo m²" }: { tit
 
   return (
     <form className="form-card" onSubmit={submit}>
-      <h3 style={{ marginBottom: 16 }}>{title}</h3>
+      <p className="eyebrow small">Kết nối tư vấn</p>
+      <h3>{title}</h3>
+      <p className="form-intro">Gửi thông tin công trình để đội ngũ Sàn Gỗ Open tư vấn mẫu, bóc tách vật tư và dự toán phù hợp.</p>
+
       <div className="form-grid">
         <div className="form-field">
           <label>Họ tên</label>
-          <input className="input" placeholder="Nhập họ tên" required />
+          <input className="input" placeholder="Nhập họ tên của bạn" required />
         </div>
         <div className="form-field">
           <label>Số điện thoại</label>
-          <input className="input" placeholder="0978..." required />
+          <input className="input" placeholder="Nhập số liên hệ" required />
         </div>
         <div className="form-field">
           <label>Khu vực</label>
           <select className="select" defaultValue="">
-            <option value="" disabled>Chọn khu vực</option>
+            <option value="" disabled>Chọn khu vực thi công</option>
             <option>Hà Nội</option>
             <option>Bắc Giang</option>
             <option>Quảng Ninh</option>
             <option>Hải Dương</option>
+            <option>Khu vực khác</option>
           </select>
         </div>
         <div className="form-field">
@@ -42,7 +46,7 @@ export default function QuoteForm({ title = "Nhận báo giá theo m²" }: { tit
             <option value="" disabled>Chọn loại công trình</option>
             <option>Chung cư / nhà ở</option>
             <option>Showroom / văn phòng</option>
-            <option>Đại lý / nhà thầu</option>
+            <option>Biệt thự / nhà phố</option>
             <option>Công trình khác</option>
           </select>
         </div>
@@ -58,11 +62,12 @@ export default function QuoteForm({ title = "Nhận báo giá theo m²" }: { tit
         </div>
         <div className="form-field form-span">
           <label>Lời nhắn</label>
-          <textarea className="textarea" placeholder="Gửi thêm ảnh mặt bằng, nhu cầu, ngân sách hoặc mẫu màu mong muốn..." />
+          <textarea className="textarea" placeholder="Mô tả nhu cầu, ngân sách, màu sàn mong muốn hoặc tình trạng mặt bằng..." />
         </div>
       </div>
-      <button className="btn primary full" style={{ marginTop: 14 }}>Nhận báo giá theo m²</button>
-      {sent && <div className="success">Đã lưu yêu cầu demo. Khi nối Backend, form này sẽ gửi về WordPress/CRM/email.</div>}
+
+      <button className="btn primary full" style={{ marginTop: 14 }}>Gửi yêu cầu tư vấn</button>
+      {sent && <div className="success">Đã ghi nhận yêu cầu. Khi nối backend, form này có thể gửi về WordPress, CRM hoặc email.</div>}
     </form>
   );
 }

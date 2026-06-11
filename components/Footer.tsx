@@ -1,75 +1,73 @@
 import Link from "next/link";
 
-const cols = [
+const columns = [
   {
-    title: "Danh mục sản phẩm",
-    links: ["Sàn gỗ công nghiệp", "Sàn nhựa SPC", "Sàn gỗ xương cá", "Sàn gỗ nhập khẩu", "Phụ kiện thi công"]
+    title: "Sản phẩm",
+    links: [
+      ["Sàn gỗ công nghiệp", "/san-pham"],
+      ["Sàn nhựa SPC", "/san-pham"],
+      ["Sàn gỗ xương cá", "/san-pham"],
+      ["Sàn nhập khẩu", "/san-pham"],
+      ["Phụ kiện hoàn thiện", "/san-pham"],
+    ],
   },
   {
-    title: "Dịch vụ",
-    links: ["Thi công sàn gỗ", "Báo giá sàn gỗ", "Báo giá sàn nhựa", "Tư vấn chọn sàn", "Hợp tác đại lý / nhà thầu"]
+    title: "Dịch vụ & cẩm nang",
+    links: [
+      ["Thi công sàn gỗ", "/thi-cong-san-go"],
+      ["Báo giá theo m²", "/bao-gia"],
+      ["Dự án đã thi công", "/du-an"],
+      ["Cẩm nang chọn sàn", "/tin-tuc"],
+      ["Hợp tác đại lý", "/hop-tac-dai-ly-nha-thau"],
+    ],
   },
   {
-    title: "Về Sàn Gỗ Open",
-    links: ["Về chúng tôi", "Dự án đã thi công", "Cẩm nang", "Liên hệ", "Catalogue / hồ sơ năng lực"]
+    title: "Thương hiệu",
+    links: [
+      ["Về chúng tôi", "/gioi-thieu"],
+      ["Cam kết chất lượng", "/gioi-thieu#cam-ket"],
+      ["Quy trình tư vấn", "/gioi-thieu#quy-trinh"],
+      ["Chính sách bảo hành", "/chinh-sach-bao-hanh"],
+      ["Liên hệ", "/lien-he"],
+    ],
   },
-  {
-    title: "Chính sách",
-    links: ["Chính sách bảo hành", "Chính sách đổi trả", "Chính sách bảo mật", "Điều khoản dịch vụ"]
-  }
-];
-
-const linkMap: Record<string, string> = {
-  "Thi công sàn gỗ": "/thi-cong-san-go",
-  "Báo giá sàn gỗ": "/bao-gia",
-  "Báo giá sàn nhựa": "/bao-gia",
-  "Tư vấn chọn sàn": "/lien-he",
-  "Hợp tác đại lý / nhà thầu": "/hop-tac-dai-ly-nha-thau",
-  "Về chúng tôi": "/gioi-thieu",
-  "Dự án đã thi công": "/du-an",
-  "Cẩm nang": "/tin-tuc",
-  "Liên hệ": "/lien-he",
-  "Chính sách bảo hành": "/chinh-sach-bao-hanh",
-  "Chính sách bảo mật": "/chinh-sach-bao-mat-dieu-khoan",
-  "Điều khoản dịch vụ": "/chinh-sach-bao-mat-dieu-khoan"
-};
+] as const;
 
 export default function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div className="footer-col">
-            <Link href="/" className="logo">
-              <span className="logo-mark">O</span>
-              <span>Sàn Gỗ Open</span>
-            </Link>
-            <p style={{ marginTop: 18 }}>
-              Sàn Gỗ Open cung cấp và thi công sàn gỗ công nghiệp, sàn nhựa SPC,
-              sàn xương cá, sàn nhập khẩu và phụ kiện hoàn thiện cho nhà ở,
-              showroom, văn phòng, đại lý, nhà thầu và công trình.
-            </p>
-            <div className="footer-contact" style={{ marginTop: 18 }}>
-              <p><strong>Hotline/Zalo:</strong> 0978.191.789 · 0975.408.565</p>
-              <p><strong>Email:</strong> lienhe@sangoopen.vn</p>
-              <p><strong>Khu vực:</strong> Hà Nội · Bắc Giang · Quảng Ninh · Hải Dương</p>
-            </div>
+      <div className="container footer-grid">
+        <div className="footer-brand">
+          <Link href="/" className="logo footer-logo" aria-label="Sàn Gỗ Open">
+            <span className="logo-mark">O</span>
+            <span className="logo-text">
+              <strong>Sàn Gỗ <em>Open</em></strong>
+              <small>Premium Flooring</small>
+            </span>
+          </Link>
+          <p>
+            Sàn Gỗ Open tư vấn, cung cấp và thi công sàn gỗ, sàn nhựa SPC,
+            sàn xương cá và phụ kiện hoàn thiện cho nhà ở, showroom, văn phòng
+            và công trình cao cấp.
+          </p>
+          <div className="footer-cta-row">
+            <Link href="/bao-gia" className="btn primary">Gửi yêu cầu báo giá</Link>
+            <Link href="/lien-he" className="btn ghost-dark">Nhận tư vấn chọn sàn</Link>
           </div>
-
-          {cols.map((col) => (
-            <div className="footer-col" key={col.title}>
-              <h4>{col.title}</h4>
-              {col.links.map((item) => (
-                <Link key={item} href={linkMap[item] || "/san-pham"}>{item}</Link>
-              ))}
-            </div>
-          ))}
         </div>
 
-        <div className="footer-bottom">
-          <span>© 2026 Sàn Gỗ Open. Frontend demo sẵn sàng kết nối WordPress API.</span>
-          <span>Facebook · YouTube · TikTok</span>
-        </div>
+        {columns.map((column) => (
+          <div className="footer-col" key={column.title}>
+            <h4>{column.title}</h4>
+            {column.links.map(([label, href]) => (
+              <Link key={label} href={href}>{label}</Link>
+            ))}
+          </div>
+        ))}
+      </div>
+      <div className="container footer-bottom">
+        <span>© 2026 Sàn Gỗ Open. Thiết kế hệ thống nội dung và bán hàng dài hạn.</span>
+        <span>Facebook · YouTube · TikTok</span>
       </div>
     </footer>
   );
